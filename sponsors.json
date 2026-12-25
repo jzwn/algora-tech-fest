@@ -81,5 +81,22 @@
     "website": "https://www.alleppeylatex.com/",
     "tier": "",
     "priority": 3.4
+  },
+   {
+    "id": "gogrillrestocafe",
+    "name": "Go Grill",
+    "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/GoGrill_logo.png",
+    "website": "https://www.instagram.com/go_grill_erattupetta/",
+    "tier": "",
+    "priority": 2.5
+  },
+     {
+    "id": "strikertravelmate",
+    "name": "Striker Travelmate",
+    "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/StrikerTravelmate_Logo.png",
+    "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/StrikerTravelmate_promo_video.mp4",
+    "link_2": "https://www.instagram.com/striker_travelmate__official/",
+    "tier": "",
+    "priority": 2.4
   }
 ]
