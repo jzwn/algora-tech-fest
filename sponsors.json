@@ -1,9 +1,10 @@
 [
   {
     "id": "nice",
-    "name": "Nice",
+    "name": "Nice Global Food Products",
     "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/nice_logo.png",
-    "website": "https://www.nicefoods.in/",
+    "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Nice_Global_Food_Products_Promo_Video.mp4",
+    "link_2": "https://nicefoods.in/",
     "tier": "",
     "priority": 3.5
   },
@@ -72,7 +73,8 @@
     "id": "eeveweddingplanners",
     "name": "Eeve Wedding Planners",
     "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/EeveWeddingPlanners_logo.png",
-    "website": "https://www.instagram.com/eeve_wed_planners",
+    "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Eeve_Wedding_Planners_Promo_Video.mp4",
+    "link_2": "https://www.instagram.com/eeve_wed_planners",
     "tier": "",
     "priority": 3.4
   },
