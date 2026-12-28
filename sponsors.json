@@ -48,7 +48,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/AjwaFoodPark_Promo_Video.mp4",
     "link_2": "https://www.instagram.com/ajwakuzhimandhi/",
     "tier": "",
-    "priority": 2.1
+    "priority": 2.3
   },
   {
     "id": "vampireholidays",
@@ -57,7 +57,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Vampire_Travel_Solution_Promo_Video.mp4",
     "link_2": "https://www.instagram.com/vampire_travel_solution_/",
     "tier": "",
-    "priority": 2.2
+    "priority": 2.4
   },
     {
     "id": "planeatrestocafe",
@@ -91,7 +91,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Go_Grill_Promo_Video.mp4",
     "link_2": "https://www.instagram.com/go_grill_erattupetta/",
     "tier": "",
-    "priority": 2.5
+    "priority": 2.1
   },
      {
     "id": "strikertravelmate",
@@ -127,6 +127,6 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/ThazhvaramRestoCafePromoVideo.mp4",
     "link_2": "https://www.instagram.com/thazhvaram_resto_cafe/",
     "tier": "",
-    "priority": 2.4
+    "priority": 2.2
   }
 ]
