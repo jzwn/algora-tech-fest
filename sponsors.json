@@ -98,5 +98,32 @@
     "link_2": "https://www.instagram.com/striker_travelmate__official/",
     "tier": "",
     "priority": 2.4
+  },
+  {
+    "id": "aruviresort",
+    "name": "Aruvi Resort",
+    "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Aruvi_Resort_Logo.png",
+    "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/AruviResort_promo_video.mp4",
+    "link_2": "https://www.instagram.com/_greenandgreen__/",
+    "tier": "",
+    "priority": 3.4
+  },
+   {
+    "id": "marvelevents",
+    "name": "Marvel Events",
+    "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Marvel_Events_Logo.png",
+    "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/MarvelEvent_promo_video.mp4",
+    "link_2": "https://www.instagram.com/marvel.eventdecor/",
+    "tier": "",
+    "priority": 2.5
+  },
+     {
+    "id": "thazhvaramrestocafe",
+    "name": "Thazhvaram Resto Cafe",
+    "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/Thazhavaram_Logo.png",
+    "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/ThazhvaramRestoCafePromoVideo.mp4",
+    "link_2": "https://www.instagram.com/thazhvaram_resto_cafe/",
+    "tier": "",
+    "priority": 2.4
   }
 ]
