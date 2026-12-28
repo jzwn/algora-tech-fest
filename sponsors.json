@@ -14,7 +14,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/PonthanalSilkHouse_promo_video.mp4",
     "link_2": "https://www.instagram.com/ponthanal_silkhouse",
     "tier": "",
-    "priority": 3.1
+    "priority": 3.2
   },
   {
     "id": "denmark",
@@ -66,7 +66,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/PlanEatPromo_video.MP4",
     "link_2": "https://www.instagram.com/plan_eat_restocafe/",
     "tier": "",
-    "priority": 2.3
+    "priority": 3.1
   },
   {
     "id": "eeveweddingplanners",
@@ -74,7 +74,7 @@
     "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/EeveWeddingPlanners_logo.png",
     "website": "https://www.instagram.com/eeve_wed_planners",
     "tier": "",
-    "priority": 3.2
+    "priority": 3.4
   },
     {
     "id": "alleppeylatex",
@@ -82,7 +82,7 @@
     "logo": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/AlleppeyLatex_logo.svg",
     "website": "https://www.alleppeylatex.com/",
     "tier": "",
-    "priority": 3.4
+    "priority": 2.5
   },
    {
     "id": "gogrillrestocafe",
@@ -100,7 +100,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/StrikerTravelmate_promo_video.mp4",
     "link_2": "https://www.instagram.com/striker_travelmate__official/",
     "tier": "",
-    "priority": 2.4
+    "priority": 3.6
   },
   {
     "id": "aruviresort",
@@ -109,7 +109,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/AruviResort_promo_video.mp4",
     "link_2": "https://www.instagram.com/_greenandgreen__/",
     "tier": "",
-    "priority": 3.4
+    "priority": 3.7
   },
    {
     "id": "marvelevents",
@@ -118,7 +118,7 @@
     "website": "https://raw.githubusercontent.com/jzwn/algora-tech-fest/main/sponsors-assets/MarvelEvent_promo_video.mp4",
     "link_2": "https://www.instagram.com/marvel.eventdecor/",
     "tier": "",
-    "priority": 2.5
+    "priority": 3.8
   },
      {
     "id": "thazhvaramrestocafe",
