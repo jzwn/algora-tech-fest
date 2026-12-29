@@ -1,16 +1,15 @@
 import { useInView, useCountUp } from '../hooks/useInView';
 
 const stats = [
-  { num: '54K', prefix: '₹', label: 'Grand Prize Pool', isNum: false, isPrize: true },
+  { num: '52K', prefix: '₹', label: 'Grand Prize Pool', isNum: false, isPrize: true },
   { num: '07', label: 'Divine Trials', isNum: true },
-  { num: '02', label: 'Spot Events', isNum: true },
   { num: '01', label: 'Inaugural Edition', isNum: true },
 ];
 
 function StatItem({ num, prefix, label, isNum, isPrize, trigger, delay }) {
   const count = useCountUp(isNum ? num : 0, 1400, trigger);
   return (
-    <div className={`stat-item reveal-up ${isPrize ? 'stat-prize-item' : ''}`} style={{ transitionDelay: delay }}>
+    <div className={`stat-item reveal-up ${trigger ? 'in' : ''} ${isPrize ? 'stat-prize-item' : ''}`} style={{ transitionDelay: delay }}>
       <div className="stat-num">
         {prefix && <span className="stat-prefix">{prefix}</span>}
         {isNum ? count : num}
@@ -42,12 +41,12 @@ export default function About() {
           </h2>
 
           <p className={`about-para reveal-up ${visible ? 'in' : ''}`} style={{ transitionDelay: '0.1s' }}>
-            ALGORA 2026 marks the inaugural techno-cultural fest of the Department of Computer Applications
+            ALGORA 2027 marks the inaugural techno-cultural fest of the Department of Computer Applications
             at St. George's College, Aruvithura — a celebration of innovation, creativity, and collaboration.
           </p>
 
           <p className={`about-para reveal-up ${visible ? 'in' : ''}`} style={{ transitionDelay: '0.2s' }}>
-            Featuring 7 supreme trials consecrated under Greek deities alongside 2 exciting spot challenges with a cumulative <strong>₹54,000 Grand Prize Pool</strong>,
+            Featuring 7 supreme trials consecrated under Greek deities with a cumulative <strong>₹52,000 Grand Prize Pool</strong>,
             ALGORA provides a vibrant platform where students showcase technical expertise, creative talents,
             and problem-solving abilities.
           </p>

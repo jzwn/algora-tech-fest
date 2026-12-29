@@ -1,0 +1,18 @@
+# Robots.txt for ALGORA 2027 — St. George's College, Aruvithura
+User-agent: *
+Allow: /
+
+# Direct access to all assets and pages
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Official Sitemaps
+Sitemap: https://algora-tech-fest.web.app/sitemap.xml
+Sitemap: https://algora-tech-fest.firebaseapp.com/sitemap.xml
+

@@ -91,7 +91,7 @@ export default function NotificationDropdown({ isOpen, onClose }) {
       } else if (item.btnLink.startsWith('http://') || item.btnLink.startsWith('https://')) {
         window.open(item.btnLink, '_blank', 'noopener,noreferrer');
       } else {
-        window.location.href = item.btnLink;
+        window.location.assign(item.btnLink);
       }
     }
   };

@@ -28,7 +28,7 @@ export default function NoticeModal({ isOpen, onClose }) {
         </h3>
 
         <p className="inapp-modal-body">
-          Online registrations and ticket booking for <strong>ALGORA 2026</strong> are now officially open on MakeMyPass! Explore the events section to register.
+          Online registrations and ticket booking for <strong>ALGORA 2027</strong> are now officially open on MakeMyPass! Explore the events section to register.
         </p>
 
         <div className="inapp-modal-badge">

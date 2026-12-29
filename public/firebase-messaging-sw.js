@@ -7,12 +7,12 @@ importScripts('https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging-comp
 // Dynamically parse Firebase config parameters from service worker registration URL
 const urlParams = new URLSearchParams(self.location.search);
 const firebaseConfig = {
-  apiKey: urlParams.get('apiKey') || '',
-  authDomain: urlParams.get('authDomain') || '',
-  projectId: urlParams.get('projectId') || '',
-  storageBucket: urlParams.get('storageBucket') || '',
-  messagingSenderId: urlParams.get('messagingSenderId') || '',
-  appId: urlParams.get('appId') || ''
+  apiKey: urlParams.get('apiKey') || 'AIzaSyDI_W4m0LswIXIMTuhEt87WXwTL5mAqs8k',
+  authDomain: urlParams.get('authDomain') || 'algora-tech-fest.firebaseapp.com',
+  projectId: urlParams.get('projectId') || 'algora-tech-fest',
+  storageBucket: urlParams.get('storageBucket') || 'algora-tech-fest.firebasestorage.app',
+  messagingSenderId: urlParams.get('messagingSenderId') || '25032068689',
+  appId: urlParams.get('appId') || '1:25032068689:web:02fdcb35043dae27d4b270'
 };
 
 // Initialize Firebase App inside Service Worker if valid config exists
@@ -30,9 +30,9 @@ try {
     messaging.onBackgroundMessage((payload) => {
       console.log('[firebase-messaging-sw.js] Received background message:', payload);
       
-      const notificationTitle = payload.notification?.title || payload.data?.title || 'Algora 2026 Notification';
+      const notificationTitle = payload.notification?.title || payload.data?.title || 'Algora 2027 Notification';
       const notificationOptions = {
-        body: payload.notification?.body || payload.data?.body || 'You have a new update from Algora 2026.',
+        body: payload.notification?.body || payload.data?.body || 'You have a new update from Algora 2027.',
         icon: payload.notification?.icon || '/algora_logo.png',
         data: {
           ...payload.data,

@@ -5,7 +5,6 @@ const timeline = [
   { num: '01', name: 'College Events', icon: '🏛️', count: '04 Events', desc: 'AI Dev · Treasure Hunt · Reel Edit · Debug' },
   { num: '02', name: 'School Events',  icon: '🏫', count: '02 Events', desc: 'Typing Race · Short Film Review' },
   { num: '03', name: 'General Events', icon: '🌐', count: '01 Event',  desc: 'E-Football Open Tournament' },
-  { num: '04', name: 'Spot Events',    icon: '⚡', count: '02 Events', desc: 'Logo Guess · AI Image Generation' },
 ];
 
 const daySchedule = [
@@ -37,11 +36,11 @@ const daySchedule = [
     icon: '🏹',
     coordinator: 'Alan Vincent',
     phone: '+91 85903 32791',
-    desc: '45-minute countdown server-synced LAN debugging across C & Python codebases.'
+    desc: '60-minute timed debugging contest (after 15-min briefing) across 6 C & Python 3 challenges in a web browser editor.'
   },
   {
     time: '10:00 AM – 12:00 PM',
-    title: 'Hera - Orion (Treasure Hunt)',
+    title: 'Orion (Tech Treasure Hunt)',
     category: 'Main Flagship',
     catClass: 'main',
     icon: '👑',
@@ -51,7 +50,7 @@ const daySchedule = [
   },
   {
     time: '10:00 AM – 1:00 PM',
-    title: 'Aivora - AI App Development',
+    title: 'Aivora (AI App Development)',
     category: 'Main Flagship',
     catClass: 'main',
     icon: '⚡',
@@ -79,26 +78,6 @@ const daySchedule = [
     phone: '+91 87140 46578',
     desc: '1v1 mobile eFootball knockout tournament bracket.'
   },
-  {
-    time: '1:45 PM – 2:15 PM',
-    title: 'Spot AI Image Generation',
-    category: 'Spot Event',
-    catClass: 'spot',
-    icon: '🎨',
-    coordinator: 'Anagha R',
-    phone: '+91 96055 32609',
-    desc: 'On-the-spot prompt engineering & visual synthesis challenge.'
-  },
-  {
-    time: '1:45 PM – 2:20 PM',
-    title: 'Spot Logo Guess',
-    category: 'Spot Event',
-    catClass: 'spot',
-    icon: '🎯',
-    coordinator: 'Anagha R',
-    phone: '+91 96055 32609',
-    desc: 'Fast-paced brand & tech logo identification speed rounds.'
-  },
 ];
 
 export default function Schedule() {
@@ -119,16 +98,16 @@ export default function Schedule() {
       <div className="schedule-grid" ref={ref}>
         <div>
           <h2 className={`schedule-date-heading reveal-up ${visible ? 'in' : ''}`}>
-            19<br />SEP<br />2026
+            16<br />JAN<br />2027
           </h2>
           <p className={`schedule-desc reveal-up ${visible ? 'in' : ''}`} style={{ transitionDelay: '0.1s' }}>
-            Mark your calendar! ALGORA 2026 takes place on September 19th, 2026.
+            Mark your calendar! ALGORA 2027 takes place on January 16th, 2027.
             A day packed with competitions, creativity, and collaboration at
             St. George's College, Aruvithura.
           </p>
           <div className={`schedule-badges reveal-up ${visible ? 'in' : ''}`} style={{ transitionDelay: '0.2s' }}>
             <span className="tag tag-red">Saturday</span>
-            <span className="tag">Aruvithura · 2026</span>
+            <span className="tag">Aruvithura · 2027</span>
             <span className="tag">All Day</span>
           </div>
         </div>
@@ -141,7 +120,7 @@ export default function Schedule() {
               className={`schedule-tab-btn ${activeTab === 'timeline' ? 'active' : ''}`}
               onClick={() => setActiveTab('timeline')}
             >
-              <span>🕒</span> Sep 19 Timetable
+              <span>🕒</span> Jan 16 Timetable
             </button>
             <button
               type="button"
@@ -215,39 +194,6 @@ export default function Schedule() {
               <h3 className="sched-coord-title">Overall Fest Coordinators</h3>
             </div>
             <div className="sched-coord-grid">
-              {/* Overall Student Coordinator */}
-              <div className="coordinator-card student-coord">
-                <div className="coordinator-card-inner">
-                  <div className="coordinator-avatar-wrap">
-                    <span className="coord-avatar-icon">🎓</span>
-                  </div>
-                  <div className="coordinator-info">
-                    <span className="coordinator-role">Overall Student Coordinator</span>
-                    <div className="coordinator-name">Anjo Joyan</div>
-                    <div className="coordinator-phone-actions">
-                      <a
-                        href="tel:+919061634012"
-                        className="coord-call-btn"
-                        title="Call Anjo Joyan (+91 90616 34012)"
-                      >
-                        <span className="coord-btn-icon">📞</span>
-                        <span>+91 90616 34012</span>
-                      </a>
-                      <a
-                        href="https://wa.me/919061634012"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="coord-wa-btn"
-                        title="Chat with Anjo Joyan on WhatsApp"
-                      >
-                        <span className="coord-btn-icon">💬</span>
-                        <span>WhatsApp</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               {/* Main Faculty Coordinator */}
               <div className="coordinator-card faculty-coord">
                 <div className="coordinator-card-inner">
@@ -272,6 +218,39 @@ export default function Schedule() {
                         rel="noopener noreferrer"
                         className="coord-wa-btn"
                         title="Chat with Dr. Jestin Joy on WhatsApp"
+                      >
+                        <span className="coord-btn-icon">💬</span>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Overall Student Coordinator */}
+              <div className="coordinator-card student-coord">
+                <div className="coordinator-card-inner">
+                  <div className="coordinator-avatar-wrap">
+                    <span className="coord-avatar-icon">🎓</span>
+                  </div>
+                  <div className="coordinator-info">
+                    <span className="coordinator-role">Overall Student Coordinator</span>
+                    <div className="coordinator-name">Anjo Joyan</div>
+                    <div className="coordinator-phone-actions">
+                      <a
+                        href="tel:+919061634012"
+                        className="coord-call-btn"
+                        title="Call Anjo Joyan (+91 90616 34012)"
+                      >
+                        <span className="coord-btn-icon">📞</span>
+                        <span>+91 90616 34012</span>
+                      </a>
+                      <a
+                        href="https://wa.me/919061634012"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="coord-wa-btn"
+                        title="Chat with Anjo Joyan on WhatsApp"
                       >
                         <span className="coord-btn-icon">💬</span>
                         <span>WhatsApp</span>

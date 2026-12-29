@@ -14,23 +14,28 @@ export default function Hero({ onTriggerNotice }) {
       {/* Top: Logo + Big Title */}
       <div className="hero-top">
         {/* Logo Image */}
-        <img src="/algora_logo.png" alt="Algora Logo" className="hero-logo" style={{ width: 'clamp(130px, 18vw, 220px)', marginBottom: '20px' }} />
+        <img src="/algora_logo.png" alt="Algora Logo" className="hero-logo" decoding="async" style={{ width: 'clamp(130px, 18vw, 220px)', marginBottom: '20px' }} />
 
-        {/* Brand name under logo */}
-        <div style={{
-          fontFamily: 'var(--audiowide)',
-          fontSize: '0.68rem',
-          letterSpacing: '12px',
-          textTransform: 'uppercase',
-          color: 'var(--gold)',
-          marginBottom: '12px',
-          textShadow: '0 0 10px var(--gold-glow)',
-        }}>
-          A L G O R A
-        </div>
-
-        {/* Big ALGORA title */}
-        <h1 className="hero-title">ALGORA</h1>
+        {/* Main Algora Title Logo */}
+        <h1 className="hero-title-wrap" style={{ margin: '0 auto', lineHeight: 1 }}>
+          <img
+            src="/algora_main_logo.webp"
+            alt="ALGORA — The Rise of a New Kingdom"
+            className="hero-title-svg"
+            width="1440"
+            height="468"
+            decoding="async"
+            fetchPriority="high"
+            style={{
+              width: 'clamp(280px, 62vw, 720px)',
+              maxWidth: '92vw',
+              height: 'auto',
+              display: 'block',
+              margin: '0 auto',
+            }}
+          />
+          <span className="sr-only">ALGORA 2027 — National Level Tech Fest | St. George's College Aruvithura</span>
+        </h1>
 
         {/* Zeus presides tagline */}
         <div style={{
@@ -60,14 +65,14 @@ export default function Hero({ onTriggerNotice }) {
         <div className="hero-col">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
             <span className="hero-col-label">Inaugural Edition</span>
-            <span className="hero-col-label">Tech Fest 2026</span>
+            <span className="hero-col-label">Tech Fest 2027</span>
           </div>
           <div className="rule" />
           <p className="hero-col-label" style={{ marginBottom: '12px', color: 'var(--gold)', textShadow: '0 0 6px var(--gold-glow)' }}>WHERE INNOVATION MEETS IMAGINATION</p>
-          <h2 className="hero-col-title">Tech Fest · 2026</h2>
+          <h2 className="hero-col-title">Tech Fest · 2027</h2>
           <p className="hero-col-body">
             The inaugural techno-cultural festival of the Department of Computer Applications —
-            celebrating innovation, creativity, and collaboration with ₹54,000 in grand prizes.
+            celebrating innovation, creativity, and collaboration with ₹52,000 in grand prizes.
           </p>
         </div>
 
@@ -75,7 +80,7 @@ export default function Hero({ onTriggerNotice }) {
         <div className="hero-col">
           <p className="hero-col-body" style={{ paddingTop: '30px' }}>
             ALGORA brings together the brightest minds, the boldest ideas, and the most creative spirits
-            through 7 consecrated deity trials and dynamic spot challenges that push the boundaries of technology.
+            through 7 consecrated deity trials that push the boundaries of technology.
           </p>
         </div>
 
@@ -88,7 +93,7 @@ export default function Hero({ onTriggerNotice }) {
               href="#events"
               onClick={e => { e.preventDefault(); document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' }); }}
             >
-              Explore Events (₹54K)
+              Explore Events (₹52K)
             </a>
             <a
               className="btn-outline"

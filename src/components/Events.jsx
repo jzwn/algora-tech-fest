@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useInView } from '../hooks/useInView';
-import { EVENTS_DATA, SPOT_EVENTS_DATA, GRAND_TOTAL_PRIZE_POOL } from '../data/eventsData';
+import { EVENTS_DATA, GRAND_TOTAL_PRIZE_POOL } from '../data/eventsData';
 
 const tabs = [
   { key: 'all', label: 'All Events' },
@@ -31,6 +32,17 @@ export default function Events() {
     setIframeLoading(true);
   };
 
+  useEffect(() => {
+    if (!activeModalEvent) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('modal-open');
+    };
+  }, [activeModalEvent]);
+
   return (
     <section className="events" id="events">
       <div className="section-header">
@@ -57,7 +69,7 @@ export default function Events() {
           <div className="grand-prize-text-col">
             <div className="grand-prize-pill-row">
               <span className="grand-prize-pill">✦ OLYMPIAN MEGA PRIZE POOL ✦</span>
-              <span className="grand-prize-stat-pill">7 DEITY TRIALS + 2 SPOT CHALLENGES</span>
+              <span className="grand-prize-stat-pill">7 DEITY TRIALS</span>
             </div>
             <div className="grand-prize-amount-row">
               <span className="grand-prize-amount">{GRAND_TOTAL_PRIZE_POOL}</span>
@@ -190,116 +202,8 @@ export default function Events() {
         ))}
       </div>
 
-      {/* ── SPOT REGISTRATION EVENTS DEDICATED SECTION ── */}
-      <div className={`spot-events-section reveal-up ${visible ? 'in' : ''}`} style={{ transitionDelay: '0.2s' }}>
-        <div className="spot-section-header">
-          <div className="spot-header-left">
-            <div className="spot-badge-pill">
-              <span className="spot-pulse-dot" />
-              <span>⚡ SPOT REGISTRATION ONLY</span>
-            </div>
-            <h3 className="spot-section-title">Spot Challenges</h3>
-            <p className="spot-section-subtitle">
-              On-the-spot registration only · Sign up directly at the venue registration desk on event day!
-            </p>
-          </div>
-          <div className="spot-header-right">
-            <div className="spot-pool-badge">
-              <span className="spot-pool-label">Combined Spot Pool</span>
-              <span className="spot-pool-amount">₹2,000</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="spot-events-grid">
-          {SPOT_EVENTS_DATA.map((spotEv) => (
-            <div
-              key={spotEv.id}
-              className="spot-event-card"
-              style={{
-                '--spot-accent': spotEv.accentColor,
-                '--spot-glow': spotEv.accentGlow,
-              }}
-            >
-              <div className="spot-card-top">
-                <div className="spot-card-num-badge">
-                  <span className="spot-num">{spotEv.eventNum}</span>
-                  <span className="spot-tag">⚡ Spot Event</span>
-                </div>
-                <span className="spot-desk-tag">Desk Sign-Up</span>
-              </div>
-
-              <div className="spot-card-main">
-                <span className="spot-card-icon">{spotEv.icon}</span>
-                <div className="spot-card-headings">
-                  <h4 className="spot-card-title">{spotEv.title}</h4>
-                  <div className="spot-card-subtitle">{spotEv.subtitle}</div>
-                </div>
-              </div>
-
-              <p className="spot-card-desc">{spotEv.desc}</p>
-
-              <div className="spot-card-specs">
-                <div className="spot-spec-pill highlight">
-                  <span>🏆 Pool:</span> <strong>{spotEv.prizePool}</strong>
-                </div>
-                <div className="spot-spec-pill">
-                  <span>💰 Entry:</span> <strong>{spotEv.registrationFee}</strong>
-                </div>
-                {spotEv.time && (
-                  <div className="spot-spec-pill time-pill">
-                    <span>🕒 Time:</span> <strong>{spotEv.time}</strong>
-                  </div>
-                )}
-                <div className="spot-spec-pill">
-                  <span>⏱️ Duration:</span> <strong>{spotEv.duration}</strong>
-                </div>
-              </div>
-
-              {(spotEv.studentCoordinator || spotEv.facultyCoordinator) && (
-                <div className="spot-card-coords">
-                  {spotEv.studentCoordinator && (
-                    <span className="spot-coord-item">
-                      <span>🎓 {spotEv.studentCoordinator}</span>
-                      {spotEv.studentCoordinatorPhone && (
-                        <a
-                          href={`tel:${spotEv.studentCoordinatorPhone.replace(/\s+/g, '')}`}
-                          className="spot-coord-phone-link"
-                          onClick={(e) => e.stopPropagation()}
-                          title={`Call ${spotEv.studentCoordinator}`}
-                        >
-                          📞 {spotEv.studentCoordinatorPhone}
-                        </a>
-                      )}
-                    </span>
-                  )}
-                  {spotEv.facultyCoordinator && (
-                    <span className="spot-coord-item">
-                      👨‍🏫 {spotEv.facultyCoordinator}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div className="spot-card-actions">
-                <button
-                  type="button"
-                  className="spot-details-btn"
-                  onClick={() => handleOpenEventModal(spotEv, 'rules')}
-                >
-                  View Rules &amp; Details →
-                </button>
-                <span className="spot-onsite-notice">
-                  📍 Sign up at Venue Desk
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── EVENT DETAILS MODAL POP-UP ── */}
-      {activeModalEvent && (
+      {/* ── EVENT DETAILS MODAL POP-UP (Portaled to body for isolated compositing) ── */}
+      {activeModalEvent && createPortal(
         <div
           className={`event-modal-overlay ${modalView === 'register' ? 'is-register-overlay' : ''}`}
           onClick={() => setActiveModalEvent(null)}
@@ -329,22 +233,11 @@ export default function Events() {
                   </button>
 
                   <div className="modal-header-top-row">
-                    {activeModalEvent.godName ? (
-                      <span className="modal-god-subtitle">
-                        {activeModalEvent.godName} · {activeModalEvent.godTitle}
-                      </span>
-                    ) : (
-                      <span className="modal-god-subtitle" style={{ color: activeModalEvent.accentColor || 'var(--gold)' }}>
-                        ⚡ SPOT EVENT · ON-THE-SPOT REGISTRATION
-                      </span>
-                    )}
+                    <span className="modal-god-subtitle">
+                      {activeModalEvent.godName} · {activeModalEvent.godTitle}
+                    </span>
                     {activeModalEvent.isMainEvent && (
                       <span className="modal-flagship-pill">⭐ Flagship Marquee Trial</span>
-                    )}
-                    {activeModalEvent.isSpotEvent && (
-                      <span className="modal-flagship-pill" style={{ background: 'rgba(6, 182, 212, 0.15)', borderColor: 'rgba(6, 182, 212, 0.4)', color: '#22d3ee' }}>
-                        📍 Desk Registration Only
-                      </span>
                     )}
                     {activeModalEvent.prizePool && (
                       <span className="modal-header-prize-pill">
@@ -363,33 +256,26 @@ export default function Events() {
                     </div>
                   )}
 
-                  {/* View Switcher Tabs (Only for online registered events) */}
-                  {!activeModalEvent.isSpotEvent ? (
-                    <div className="modal-view-tabs">
-                      <button
-                        type="button"
-                        className="modal-view-tab-btn active"
-                        onClick={() => setModalView('rules')}
-                      >
-                        <span>📜</span> Rules &amp; Event Details
-                      </button>
-                      <button
-                        type="button"
-                        className="modal-view-tab-btn"
-                        onClick={() => {
-                          setModalView('register');
-                          setIframeLoading(true);
-                        }}
-                      >
-                        <span>🎟️</span> Ticket Registration {activeModalEvent.embedUrl && <span style={{ color: 'var(--gold)' }}>● Live</span>}
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="modal-spot-banner-note">
-                      <span>📍</span>
-                      <span><strong>Spot Registration Only:</strong> Register directly at the Venue Spot Desk on September 19, 2026. Online registration is not required.</span>
-                    </div>
-                  )}
+                  {/* View Switcher Tabs */}
+                  <div className="modal-view-tabs">
+                    <button
+                      type="button"
+                      className="modal-view-tab-btn active"
+                      onClick={() => setModalView('rules')}
+                    >
+                      <span>📜</span> Rules &amp; Event Details
+                    </button>
+                    <button
+                      type="button"
+                      className="modal-view-tab-btn"
+                      onClick={() => {
+                        setModalView('register');
+                        setIframeLoading(true);
+                      }}
+                    >
+                      <span>🎟️</span> Ticket Registration {activeModalEvent.embedUrl && <span style={{ color: 'var(--gold)' }}>● Live</span>}
+                    </button>
+                  </div>
                 </div>
 
                 {/* Rules Scrollable Body */}
@@ -492,13 +378,13 @@ export default function Events() {
                     <div className="modal-specs-grid">
                       {activeModalEvent.time && (
                         <div className="spec-card highlight-gold">
-                          <span className="spec-label">🕒 Event Time (Sep 19)</span>
+                          <span className="spec-label">🕒 Event Time <span style={{ whiteSpace: 'nowrap' }}>(Jan&nbsp;16)</span></span>
                           <span className="spec-value highlight-gold">{activeModalEvent.time}</span>
                         </div>
                       )}
                       <div className="spec-card">
                         <span className="spec-label">📅 Date</span>
-                        <span className="spec-value">{activeModalEvent.date || 'September 19, 2026'}</span>
+                        <span className="spec-value">{activeModalEvent.date || 'January 16, 2027'}</span>
                       </div>
                       <div className="spec-card">
                         <span className="spec-label">🏆 Total Prize Pool</span>
@@ -513,7 +399,7 @@ export default function Events() {
                         <span className="spec-value">{activeModalEvent.duration}</span>
                       </div>
                       <div className="spec-card">
-                        <span className="spec-label">👥 Team / Solo</span>
+                        <span className="spec-label">👥 Participation</span>
                         <span className="spec-value">{activeModalEvent.participation}</span>
                       </div>
                       <div className="spec-card">
@@ -623,62 +509,49 @@ export default function Events() {
                 <div className="event-modal-footer">
                   <div className="modal-footer-info">
                     <span className="modal-footer-evt">
-                      {activeModalEvent.isSpotEvent ? `SPOT EVENT · ${activeModalEvent.title}` : `EVT_${activeModalEvent.id} · Consecrated by ${activeModalEvent.godName}`}
+                      {`EVT_${activeModalEvent.id} · Consecrated by ${activeModalEvent.godName}`}
                     </span>
                     <span className="modal-footer-prize">🏆 Total Prize: {activeModalEvent.prizePool}</span>
                   </div>
                   <div className="modal-footer-actions">
-                    {activeModalEvent.isSpotEvent ? (
-                      <button
-                        type="button"
-                        className="modal-register-btn primary-highlight-btn"
-                        onClick={() => setActiveModalEvent(null)}
-                        style={{ background: 'linear-gradient(135deg, #06b6d4, #0891b2)', borderColor: '#22d3ee', width: '100%', justifyContent: 'center' }}
+                    {activeModalEvent.registrationUrl && (
+                      <a
+                        href={activeModalEvent.registrationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="modal-makemypass-ext-btn"
+                        title="Register on MakeMyPass in a new window"
                       >
-                        📍 Register On-The-Spot at Desk (Got It)
-                      </button>
-                    ) : (
-                      <>
-                        {activeModalEvent.registrationUrl && (
-                          <a
-                            href={activeModalEvent.registrationUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="modal-makemypass-ext-btn"
-                            title="Register on MakeMyPass in a new window"
-                          >
-                            <div className="makemypass-btn-inner">
-                              <span className="makemypass-btn-title">
-                                <span>MakeMyPass</span>
-                                <svg className="makemypass-tab-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                  <polyline points="15 3 21 3 21 9" />
-                                  <line x1="10" y1="14" x2="21" y2="3" />
-                                </svg>
-                              </span>
-                              <span className="makemypass-btn-subtext">open in new tab</span>
-                            </div>
-                          </a>
-                        )}
-
-                        <button
-                          type="button"
-                          className="modal-register-btn primary-highlight-btn"
-                          onClick={() => {
-                            setModalView('register');
-                            setIframeLoading(true);
-                          }}
-                        >
-                          <div className="makemypass-btn-inner">
-                            <span className="makemypass-btn-title" style={{ fontFamily: 'var(--cinzel)', letterSpacing: '1px', textTransform: 'uppercase' }}>
-                              <span>⚡ Register Now</span>
-                              <span style={{ fontSize: '0.9rem', lineHeight: 1 }}>→</span>
-                            </span>
-                            <span className="makemypass-btn-subtext" style={{ color: 'rgba(255, 255, 255, 0.85)' }}>instant booking</span>
-                          </div>
-                        </button>
-                      </>
+                        <div className="makemypass-btn-inner">
+                          <span className="makemypass-btn-title">
+                            <span>MakeMyPass</span>
+                            <svg className="makemypass-tab-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                          </span>
+                          <span className="makemypass-btn-subtext">open in new tab</span>
+                        </div>
+                      </a>
                     )}
+
+                    <button
+                      type="button"
+                      className="modal-register-btn primary-highlight-btn"
+                      onClick={() => {
+                        setModalView('register');
+                        setIframeLoading(true);
+                      }}
+                    >
+                      <div className="makemypass-btn-inner">
+                        <span className="makemypass-btn-title" style={{ fontFamily: 'var(--cinzel)', letterSpacing: '1px', textTransform: 'uppercase' }}>
+                          <span>⚡ Register Now</span>
+                          <span style={{ fontSize: '0.9rem', lineHeight: 1 }}>→</span>
+                        </span>
+                        <span className="makemypass-btn-subtext" style={{ color: 'rgba(255, 255, 255, 0.85)' }}>instant booking</span>
+                      </div>
+                    </button>
                   </div>
                 </div>
               </>
@@ -810,7 +683,8 @@ export default function Events() {
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

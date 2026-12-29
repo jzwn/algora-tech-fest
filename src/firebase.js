@@ -4,13 +4,13 @@ import { getRemoteConfig, isSupported as isRemoteConfigSupported, fetchAndActiva
 import { getMessaging, isSupported as isMessagingSupported, getToken, onMessage } from 'firebase/messaging';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "",
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || ""
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyDI_W4m0LswIXIMTuhEt87WXwTL5mAqs8k",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "algora-tech-fest.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "algora-tech-fest",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "algora-tech-fest.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "25032068689",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:25032068689:web:02fdcb35043dae27d4b270",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-BHYVNKY6B9"
 };
 
 // Initialize Firebase App

@@ -1,6 +1,6 @@
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import numpy as np
+import math
 
 def generate_tickets():
     # Target resolution: Exactly 1080 x 1920 (Vertical 9:16)
@@ -77,9 +77,9 @@ def generate_tickets():
     draw_base_a = ImageDraw.Draw(base_aivora)
     for y in range(H):
         t = y / H
-        r = int(14 + 40 * np.sin(t * np.pi * 0.85))
-        g = int(8 + 18 * np.sin(t * np.pi * 0.85))
-        b = int(28 + 75 * np.sin(t * np.pi * 0.85))
+        r = int(14 + 40 * math.sin(t * math.pi * 0.85))
+        g = int(8 + 18 * math.sin(t * math.pi * 0.85))
+        b = int(28 + 75 * math.sin(t * math.pi * 0.85))
         draw_base_a.line([(0, y), (W, y)], fill=(r, g, b, 255))
 
     # Drop shadow
@@ -167,7 +167,7 @@ def generate_tickets():
     draw_bot_a.text((left_x, code_y), "Invite Code:", font=font_lbl_code, fill=(225, 29, 72, 255))
 
     # Footer Text (Safely above bottom notch)
-    draw_bot_a.text((left_x, cy2 - 95), "ALGORA 2026 · ST. GEORGE'S COLLEGE ARUVITHURA", font=font_footer, fill=(160, 160, 180, 255))
+    draw_bot_a.text((left_x, cy2 - 95), "ALGORA 2027 · ST. GEORGE'S COLLEGE ARUVITHURA", font=font_footer, fill=(160, 160, 180, 255))
 
     # Right Column: QR Code Slot
     qr_x1, qr_y1 = cx2 - 380, split_y + 50
@@ -209,9 +209,9 @@ def generate_tickets():
     draw_base_ath = ImageDraw.Draw(base_athena)
     for y in range(H):
         t = y / H
-        r = int(6 + 18 * np.sin(t * np.pi * 0.85))
-        g = int(24 + 48 * np.sin(t * np.pi * 0.85))
-        b = int(20 + 35 * np.sin(t * np.pi * 0.85))
+        r = int(6 + 18 * math.sin(t * math.pi * 0.85))
+        g = int(24 + 48 * math.sin(t * math.pi * 0.85))
+        b = int(20 + 35 * math.sin(t * math.pi * 0.85))
         draw_base_ath.line([(0, y), (W, y)], fill=(r, g, b, 255))
 
     # Drop shadow
@@ -295,7 +295,7 @@ def generate_tickets():
     draw_bot_ath.text((left_x, code_y), "Invite Code:", font=font_lbl_code, fill=(5, 150, 105, 255))
 
     # Footer Text (Safely above bottom notch)
-    draw_bot_ath.text((left_x, cy2 - 95), "ALGORA 2026 · ST. GEORGE'S COLLEGE ARUVITHURA", font=font_footer, fill=(160, 175, 170, 255))
+    draw_bot_ath.text((left_x, cy2 - 95), "ALGORA 2027 · ST. GEORGE'S COLLEGE ARUVITHURA", font=font_footer, fill=(160, 175, 170, 255))
 
     # Right Column: QR Code Slot
     qr_x1, qr_y1 = cx2 - 380, split_y + 50

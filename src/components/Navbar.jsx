@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useMessaging } from '../hooks/useMessaging';
 import { useRemoteConfig } from '../hooks/useRemoteConfig';
 import NotificationDropdown from './NotificationDropdown';
 
 export default function Navbar({ onTriggerNotice }) {
-  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const { pushNotifications } = useMessaging();
@@ -15,8 +15,24 @@ export default function Navbar({ onTriggerNotice }) {
   const hasNotifications = totalNotifs > 0;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    let isScrolled = false;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const next = window.scrollY > 20;
+      if (next !== isScrolled) {
+        isScrolled = next;
+        navRef.current?.classList.toggle('scrolled', next);
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -29,11 +45,11 @@ export default function Navbar({ onTriggerNotice }) {
 
   return (
     <>
-      <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
+      <nav ref={navRef} className="navbar">
         <div className="nav-inner">
           <a href="#" className="nav-logo">
             <img src="/algora_logo.png" alt="Logo" style={{ width: '32px', height: '32px' }} />
-            <span className="nav-logo-text">ALGORA<span className="nav-logo-year"> '26</span></span>
+            <span className="nav-logo-text">ALGORA<span className="nav-logo-year"> '27</span></span>
           </a>
 
           {/* Liquid Glass Navigation Dock (Header Only) */}

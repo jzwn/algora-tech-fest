@@ -1,90 +1,93 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 
 // Remote repository configuration
-const REPO_OWNER = "jzwn";
-const REPO_NAME = "algora-tech-fest";
+const REPO_OWNER = 'jzwn';
+const REPO_NAME = 'algora-tech-fest';
 const DATA_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/sponsors.json`;
 
-// Fallback sponsors if network is offline or before remote raw link activates
-const FALLBACK_SPONSORS = [
-  {
-    id: "github",
-    name: "GitHub",
-    logo: `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/sponsors-assets/github.svg`,
-    website: "https://github.com",
-    tier: "Title Sponsor",
-    priority: 1.1
-  },
-  {
-    id: "google",
-    name: "Google Cloud",
-    logo: `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/sponsors-assets/google.svg`,
-    website: "https://cloud.google.com",
-    tier: "Title Sponsor",
-    priority: 1.2
-  },
-  {
-    id: "partner-3",
-    name: "Tech Partner",
-    logo: `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/sponsors-assets/github.svg`,
-    website: "https://example.com",
-    tier: "Gold Sponsor",
-    priority: 2.1
+function isVideoUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  try {
+    return new URL(url, window.location.href).pathname.toLowerCase().endsWith('.mp4');
+  } catch {
+    return /\.mp4($|\?|#)/i.test(url);
   }
-];
+}
 
 export default function Sponsors() {
   const [sponsors, setSponsors] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [activeVideoSponsor, setActiveVideoSponsor] = useState(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
+    let isMounted = true;
     fetch(`${DATA_URL}?t=${Date.now()}`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}: Failed to fetch sponsors`);
         return res.json();
       })
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (isMounted && Array.isArray(data)) {
           setSponsors(data);
-        } else {
-          setSponsors(FALLBACK_SPONSORS);
+          setLoading(false);
         }
-        setLoading(false);
       })
       .catch((err) => {
-        console.warn("Live sponsors fetch notice (using fallback defaults):", err.message);
-        setSponsors(FALLBACK_SPONSORS);
-        setError(null);
-        setLoading(false);
+        console.error('[Sponsors] Live fetch error:', err.message);
+        // Try local fallback
+        fetch('/sponsors.json')
+          .then((r) => r.json())
+          .then((data) => {
+            if (isMounted && Array.isArray(data)) {
+              setSponsors(data);
+            }
+            if (isMounted) setLoading(false);
+          })
+          .catch(() => {
+            if (isMounted) setLoading(false);
+          });
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  // Group items by row integer (Math.floor(priority)), then sort items within each row
+  const closeVideoModal = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+    setActiveVideoSponsor(null);
+  };
+
+  useEffect(() => {
+    if (!activeVideoSponsor) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') closeVideoModal();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeVideoSponsor]);
+
   const groupedRows = useMemo(() => {
-    const rows = {};
-
-    sponsors.forEach((item) => {
-      const priorityNum = parseFloat(item.priority) || 1.0;
-      const rowNum = Math.floor(priorityNum);
-
-      if (!rows[rowNum]) {
-        rows[rowNum] = [];
-      }
-      rows[rowNum].push({ ...item, numericPriority: priorityNum });
+    const groups = {};
+    sponsors.forEach((sponsor) => {
+      const priorityNum = parseFloat(sponsor.priority) || 1;
+      const row = Math.floor(priorityNum);
+      if (!groups[row]) groups[row] = [];
+      groups[row].push({ ...sponsor, numericPriority: priorityNum });
     });
 
-    // Sort items within each row by priority ascending
-    Object.keys(rows).forEach((rowKey) => {
-      rows[rowKey].sort((a, b) => a.numericPriority - b.numericPriority);
+    Object.keys(groups).forEach((row) => {
+      groups[row].sort((a, b) => a.numericPriority - b.numericPriority);
     });
 
-    // Return sorted list of [rowNumber, itemsInRow]
-    return Object.keys(rows)
+    return Object.keys(groups)
       .sort((a, b) => Number(a) - Number(b))
-      .map((rowKey) => ({
-        rowNumber: Number(rowKey),
-        items: rows[rowKey],
+      .map((row) => ({
+        rowNumber: Number(row),
+        items: groups[row],
       }));
   }, [sponsors]);
 
@@ -92,15 +95,13 @@ export default function Sponsors() {
     return (
       <section className="sponsors" id="sponsors" style={{ padding: '60px 20px', textAlign: 'center' }}>
         <p style={{ fontFamily: 'var(--mono)', fontSize: '0.8rem', color: 'var(--gray)' }}>
-          ⚡ Loading partners &amp; sponsors...
+          ⚡ Loading partners & sponsors...
         </p>
       </section>
     );
   }
 
-  if (error || sponsors.length === 0) {
-    return null;
-  }
+  if (sponsors.length === 0) return null;
 
   return (
     <section className="sponsors" id="sponsors">
@@ -111,49 +112,191 @@ export default function Sponsors() {
 
       <h2 className="sponsors-heading">SPONSORS</h2>
       <p style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--gray)', textAlign: 'center', marginBottom: '40px', letterSpacing: '1px', textTransform: 'uppercase' }}>
-        Empowering Tech Fest 2026
+        Empowering Tech Fest 2027
       </p>
 
       {/* Row-by-Row Dynamic Sponsors Grid */}
       <div className="sponsor-rows-container">
-        {groupedRows.map(({ rowNumber, items }) => (
-          <div
-            key={`row-${rowNumber}`}
-            className="sponsor-row-group"
-          >
-            {items.map((sponsor) => (
-              <a
-                key={sponsor.id}
-                href={sponsor.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sponsor-dynamic-card group"
-              >
-                <img
-                  src={sponsor.logo}
-                  alt={`${sponsor.name} logo`}
-                  className="sponsor-dynamic-logo"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    if (e.target.nextSibling) {
-                      e.target.nextSibling.style.display = 'block';
-                    }
-                  }}
-                />
-                
-                {/* Fallback brand text if SVG fails to load */}
-                <span className="sponsor-dynamic-name-fallback">
-                  {sponsor.name}
-                </span>
+        {groupedRows.map(({ rowNumber, items }) => {
+          const rowClass = rowNumber === 1 ? 'sponsor-row-1' : rowNumber === 2 ? 'sponsor-row-2' : 'sponsor-row-default';
+          const cardClass = rowNumber === 1 ? 'sponsor-card-row-1' : rowNumber === 2 ? 'sponsor-card-row-2' : 'sponsor-card-row-default';
 
-                <span className="sponsor-dynamic-tier">
-                  {sponsor.tier || sponsor.name}
-                </span>
-              </a>
-            ))}
+          return (
+            <div
+              key={`row-${rowNumber}`}
+              className={`sponsor-row-group ${rowClass}`}
+            >
+              {items.map((sponsor) => {
+                const hasVideo = isVideoUrl(sponsor.website);
+
+                const cardContent = (
+                  <>
+                    {hasVideo && (
+                      <span className="sponsor-video-badge" title="Watch promo video">
+                        <span>▶</span> Promo
+                      </span>
+                    )}
+                    <img
+                      src={sponsor.logo}
+                      alt={`${sponsor.name} logo`}
+                      className="sponsor-dynamic-logo"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        if (e.target.nextSibling) {
+                          e.target.nextSibling.style.display = 'block';
+                        }
+                      }}
+                    />
+                    <span className="sponsor-dynamic-name-fallback">{sponsor.name}</span>
+                    <span className="sponsor-dynamic-tier">{sponsor.tier || sponsor.name}</span>
+                  </>
+                );
+
+                return hasVideo ? (
+                  <div
+                    key={sponsor.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveVideoSponsor(sponsor)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveVideoSponsor(sponsor);
+                      }
+                    }}
+                    className={`sponsor-dynamic-card group ${cardClass} sponsor-video-card`}
+                    aria-label={`Watch ${sponsor.name} promo video`}
+                    title={`Watch ${sponsor.name} promo video`}
+                  >
+                    {cardContent}
+                  </div>
+                ) : (
+                  <a
+                    key={sponsor.id}
+                    href={sponsor.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`sponsor-dynamic-card group ${cardClass}`}
+                    title={`Visit ${sponsor.name}`}
+                  >
+                    {cardContent}
+                  </a>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Video Modal Popup */}
+      {activeVideoSponsor && (
+        <div className="sponsor-video-modal-overlay" onClick={closeVideoModal} role="presentation">
+          <div
+            className="sponsor-video-modal-content"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sponsor-video-title"
+          >
+            <div className="sponsor-video-modal-header">
+              <div className="sponsor-video-modal-brand">
+                {activeVideoSponsor.logo && (
+                  <img
+                    src={activeVideoSponsor.logo}
+                    alt=""
+                    className="sponsor-video-modal-logo"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                )}
+                <div>
+                  <h4 id="sponsor-video-title" className="sponsor-video-modal-title">
+                    {activeVideoSponsor.name}
+                  </h4>
+                  <p className="sponsor-video-modal-tier">
+                    {activeVideoSponsor.tier || 'Featured Sponsor'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="sponsor-video-modal-close"
+                onClick={closeVideoModal}
+                aria-label="Close video pop-up"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="sponsor-video-wrapper">
+              <video
+                ref={videoRef}
+                controls
+                controlsList="nodownload"
+                autoPlay
+                playsInline
+                preload="auto"
+                className="sponsor-modal-video"
+                key={activeVideoSponsor.website}
+                onError={async () => {
+                  if (activeVideoSponsor?.website) {
+                    try {
+                      const res = await fetch(activeVideoSponsor.website);
+                      if (!res.ok) return;
+                      const blob = await res.blob();
+                      const videoBlob = new Blob([blob], { type: 'video/mp4' });
+                      const blobUrl = URL.createObjectURL(videoBlob);
+                      if (videoRef.current) {
+                        videoRef.current.src = blobUrl;
+                        videoRef.current.play().catch(() => {});
+                      }
+                    } catch (err) {
+                      console.warn('Video stream fallback error:', err);
+                    }
+                  }
+                }}
+              >
+                <source src={activeVideoSponsor.website} type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+
+            <div className="sponsor-video-modal-footer">
+              <span className="sponsor-video-modal-hint">Official Promo Video</span>
+              {activeVideoSponsor.link_2 && (
+                <a
+                  href={activeVideoSponsor.link_2}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sponsor-modal-website-btn"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span>View Site</span>
+                  <span className="btn-arrow">↗</span>
+                </a>
+              )}
+            </div>
           </div>
-        ))}
+        </div>
+      )}
+
+      {/* Gratitude Card for Alumni, Teachers & Staff */}
+      <div className="sponsor-gratitude-card">
+        <div className="sponsor-gratitude-topline" />
+        <div className="sponsor-gratitude-eyebrow">✦ With Heartfelt Gratitude ✦</div>
+        <h3 className="sponsor-gratitude-title">Thank You to Our Pillars of Support</h3>
+        <p className="sponsor-gratitude-text">
+          We extend our sincere gratitude to our beloved alumni, dedicated teachers, and supportive staff
+          for their generous contributions, guidance, and encouragement. Your unwavering support has been
+          instrumental in bringing ALGORA 2027 to life.
+        </p>
+        <div className="sponsor-gratitude-chips">
+          <span>Alumni</span>
+          <span>Teachers</span>
+          <span>Staff</span>
+        </div>
       </div>
 
       {/* Become a Sponsor CTA */}
@@ -165,7 +308,10 @@ export default function Sponsors() {
         <a
           className="btn-primary"
           href="#contact"
-          onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+          }}
         >
           Get in Touch →
         </a>

@@ -1,6 +1,6 @@
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import numpy as np
+import math
 
 def generate_all_tickets():
     # Exact 1080 x 1920 resolution
@@ -183,9 +183,9 @@ def generate_all_tickets():
         draw_b = ImageDraw.Draw(base)
         for y in range(H):
             t = y / H
-            r = int(ev['bg_color_top'][0] + (ev['bg_color_bot'][0] - ev['bg_color_top'][0]) * np.sin(t * np.pi * 0.85))
-            g = int(ev['bg_color_top'][1] + (ev['bg_color_bot'][1] - ev['bg_color_top'][1]) * np.sin(t * np.pi * 0.85))
-            b = int(ev['bg_color_top'][2] + (ev['bg_color_bot'][2] - ev['bg_color_top'][2]) * np.sin(t * np.pi * 0.85))
+            r = int(ev['bg_color_top'][0] + (ev['bg_color_bot'][0] - ev['bg_color_top'][0]) * math.sin(t * math.pi * 0.85))
+            g = int(ev['bg_color_top'][1] + (ev['bg_color_bot'][1] - ev['bg_color_top'][1]) * math.sin(t * math.pi * 0.85))
+            b = int(ev['bg_color_top'][2] + (ev['bg_color_bot'][2] - ev['bg_color_top'][2]) * math.sin(t * math.pi * 0.85))
             draw_b.line([(0, y), (W, y)], fill=(r, g, b, 255))
 
         # Drop shadow
@@ -288,7 +288,7 @@ def generate_all_tickets():
         draw_bot.text((left_x, code_y), "Invite Code:", font=font_lbl_code, fill=ev['accent_color'])
 
         # Footer Text (Safely above bottom notch)
-        draw_bot.text((left_x, cy2 - 95), "ALGORA 2026 · ST. GEORGE'S COLLEGE ARUVITHURA", font=font_footer, fill=(160, 165, 175, 255))
+        draw_bot.text((left_x, cy2 - 95), "ALGORA 2027 · ST. GEORGE'S COLLEGE ARUVITHURA", font=font_footer, fill=(160, 165, 175, 255))
 
         # Right Column: QR Code Slot
         qr_x1, qr_y1 = cx2 - 380, split_y + 50

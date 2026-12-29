@@ -1,18 +1,18 @@
-import zeusImg from '../assets/god-zeus.png';
-import aphroditeImg from '../assets/god-aphrodite.png';
-import apolloImg from '../assets/god-apollo.png';
-import aresImg from '../assets/god-ares.png';
-import poseidonImg from '../assets/god-poseidon.png';
-import artemisImg from '../assets/god-artemis.png';
-import heraImg from '../assets/god-hera.png';
+import zeusImg from '../assets/god-zeus.webp';
+import aphroditeImg from '../assets/god-aphrodite.webp';
+import apolloImg from '../assets/god-apollo.webp';
+import aresImg from '../assets/god-ares.webp';
+import poseidonImg from '../assets/god-poseidon.webp';
+import artemisImg from '../assets/god-artemis.webp';
+import heraImg from '../assets/god-hera.webp';
 
-export const GRAND_TOTAL_PRIZE_POOL = '₹54,000';
+export const GRAND_TOTAL_PRIZE_POOL = '₹52,000';
 
 export const EVENTS_DATA = [
   {
     id: '01',
-    title: 'Aivora - AI App Development',
-    subtitle: 'Theme: Zeus · Flagship Marquee Trial',
+    title: 'Aivora',
+    subtitle: 'AI App Development',
     category: 'main',
     categoryLabel: 'Main Flagship Event',
     icon: '⚡',
@@ -29,7 +29,7 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Priyalakshmi G',
     studentCoordinatorPhone: '+91 81290 58815',
     facultyCoordinator: 'Dr. Soumya George',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM – 1:00 PM',
     embedUrl: 'https://makemypass.com/event/ai-app-development-aivora/?type=embed',
     registrationUrl: 'https://makemypass.com/event/ai-app-development-aivora/',
@@ -78,8 +78,8 @@ export const EVENTS_DATA = [
   },
   {
     id: '07',
-    title: 'Hera - Orion',
-    subtitle: 'Theme: Hera · Tech Treasure Hunt · Flagship Marquee Trial',
+    title: 'Orion',
+    subtitle: 'Tech Treasure Hunt',
     category: 'college',
     categoryLabel: 'Main Flagship Event',
     icon: '👑',
@@ -95,7 +95,7 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Aliya Mujeeb',
     studentCoordinatorPhone: '+91 62382 76832',
     facultyCoordinator: 'Dr. Soumya George',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM – 12:00 PM',
     embedUrl: 'https://makemypass.com/event/treasure-hunt-hera-orion/?type=embed',
     registrationUrl: 'https://makemypass.com/event/treasure-hunt-hera-orion/',
@@ -146,7 +146,7 @@ export const EVENTS_DATA = [
     category: 'college',
     categoryLabel: 'College',
     icon: '🏹',
-    desc: 'Evaluate syntax auditing and logic debugging skills under 45-min time constraint across C & Python codebases over an isolated LAN.',
+    desc: 'Evaluate syntax auditing and logic debugging skills across 6 C & Python 3 challenges in a 60-minute timed browser-based contest (after a 15-min briefing).',
     featured: false,
     isMainEvent: false,
     godName: 'Artemis',
@@ -158,23 +158,24 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Alan Vincent',
     studentCoordinatorPhone: '+91 85903 32791',
     facultyCoordinator: 'Mr. Linu T James',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM – 11:15 AM',
     embedUrl: 'https://makemypass.com/event/code-debugging-competition-artemis-hunt/?type=embed',
     registrationUrl: 'https://makemypass.com/event/code-debugging-competition-artemis-hunt/',
     registrationFee: '₹100 per participant',
     prizePool: '₹6,000',
     prizePoolNum: 6000,
-    duration: '1 Hour 15 Mins (10:00 AM – 11:15 AM)',
-    rounds: '1 Single Round (2 Difficulty Sections)',
+    duration: '1 Hour 15 Mins (15-min briefing + 60-min contest)',
+    rounds: '1 Single Round (3 Difficulty Tiers: Easy, Medium, Hard)',
     roundDetails: [
-      { round: 'Section A', name: 'Silver Arrows (Minor Bugs)', marks: '50 Points (10 × 5 pts)', desc: '10 buggy code snippets in C & Python under continuous countdown timer.' },
-      { round: 'Section B', name: 'Golden Arrows (Major Bugs)', marks: '50 Points (5 × 10 pts)', desc: '5 complex debugging challenges across 3 Python and 2 C programs.' }
+      { round: 'Tier 1 · Easy', name: '2 Challenges · 100 pts each', marks: '200 Base Points', desc: '1 Python + 1 C debugging challenge.' },
+      { round: 'Tier 2 · Medium', name: '2 Challenges · 200 pts each', marks: '400 Base Points', desc: '1 Python + 1 C debugging challenge.' },
+      { round: 'Tier 3 · Hard', name: '2 Challenges · 350 pts each', marks: '700 Base Points', desc: '1 Python + 1 C debugging challenge. (Total: 6 challenges, 1,300 base points before speed bonus & penalties.)' }
     ],
     participation: 'Individual Participation (1 Student per System)',
     maxTeams: 'All operational BCA Lab workstations per batch',
     eligibility: 'UG and PG Students (College Students) with valid College ID.',
-    resourcesRequired: 'Individual workstation assigned in BCA Computer Lab.',
+    resourcesRequired: 'Individual workstation assigned in BCA Computer Lab. Valid College ID card.',
     prizes: [
       { rank: '1st', position: '🥇 1st Prize', amount: '₹3,000', reward: '₹3,000 Cash Award + Certificate of Merit', tier: 'gold' },
       { rank: '2nd', position: '🥈 2nd Prize', amount: '₹2,000', reward: '₹2,000 Cash Award + Certificate of Merit', tier: 'silver' },
@@ -183,17 +184,19 @@ export const EVENTS_DATA = [
     ],
     rules: [
       'Registration fee: ₹100 per participant.',
-      'Individual Participation: Strictly 1 participant per workstation. No collaboration allowed.',
+      'Individual Participation: Strictly 1 participant per workstation. No collaboration allowed. Sign in with your assigned Registration ID and confirm your details before starting.',
       'Offline Environment: Conducted over an isolated LAN; zero internet or mobile phone usage permitted.',
-      'Code Snippets Provided: Debugging challenges are restricted strictly to pre-written C and Python files.',
-      'Submission Policy: Continuous 45-minute countdown timer; workstation auto-submits on time expiry.',
+      'Code Editor & Languages: Debugging challenges run inside a web browser editor with starter code in C and Python 3 (custom input Run + hidden test-case Submit).',
+      'Submission Policy: Continuous 60-minute countdown timer (after a 15-minute briefing). Submissions lock automatically when time expires — unsubmitted drafts are not auto-submitted, so click Submit before time runs out.',
+      'Fair Play: Switching tabs, minimizing the window, opening DevTools, or pasting external code is monitored and may lead to disqualification.',
+      'Judging & Standings: Standings are hidden until results are announced. Judges\' decision is final.',
       'UG and PG College Students with valid ID only.'
     ],
     judgingCriteria: [
-      { criterion: 'Total Score (15 questions)', marks: '100 Points Maximum' },
-      { criterion: 'Section A: Silver Arrows (10 Minor Bugs)', marks: '50 Points (C & Python)' },
-      { criterion: 'Section B: Golden Arrows (5 Major Bugs)', marks: '50 Points (3 Python + 2 C)' },
-      { criterion: 'Tie-Breaker Metric', marks: 'Faster server-recorded completion time wins' }
+      { criterion: 'Total Score (6 questions)', marks: '1,300 Base Points (+ Speed Bonus)' },
+      { criterion: 'Breakdown', marks: 'Easy: 200 pts · Medium: 400 pts · Hard: 700 pts' },
+      { criterion: 'Scoring Formula', marks: 'Partial credit for passed test cases + speed bonus for faster Accepted solutions − penalty for wrong attempts' },
+      { criterion: 'Tie-Breaker Metric', marks: 'Score → Solved Count → Exact Solve Time → Fewer Wrong Attempts → Runtime → Smaller Diff (with manual code verification)' }
     ]
   },
   {
@@ -215,7 +218,7 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Adithyan C Sali',
     studentCoordinatorPhone: '+91 62385 37931',
     facultyCoordinator: 'Mr. Linu T James',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM – 1:00 PM',
     embedUrl: 'https://makemypass.com/event/reel-editing-echoes-of-eros/?type=embed',
     registrationUrl: 'https://makemypass.com/event/reel-editing-echoes-of-eros/',
@@ -280,7 +283,7 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Bibin Mathew',
     studentCoordinatorPhone: '+91 85903 96006',
     facultyCoordinator: 'Dr. Gemini George',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM – 10:30 AM',
     embedUrl: 'https://makemypass.com/event/speed-typing-competition-helios/?type=embed',
     registrationUrl: 'https://makemypass.com/event/speed-typing-competition-helios/',
@@ -335,7 +338,7 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Abhishek Prasad VP',
     studentCoordinatorPhone: '+91 97441 72971',
     facultyCoordinator: 'Dr. Gemini George',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM – 10:45 AM',
     embedUrl: 'https://makemypass.com/event/short-film-review-chronos/?type=embed',
     registrationUrl: 'https://makemypass.com/event/short-film-review-chronos/',
@@ -386,7 +389,7 @@ export const EVENTS_DATA = [
     studentCoordinator: 'Alby Benny',
     studentCoordinatorPhone: '+91 87140 46578',
     facultyCoordinator: 'Noel Martin',
-    date: 'September 19, 2026',
+    date: 'January 16, 2027',
     time: '10:00 AM Onwards',
     embedUrl: 'https://makemypass.com/event/efootball-tournament-ares-golazo/?type=embed',
     registrationUrl: 'https://makemypass.com/event/efootball-tournament-ares-golazo/',
@@ -427,111 +430,6 @@ export const EVENTS_DATA = [
     judgingCriteria: [
       { criterion: 'Official Match Result', marks: 'Score Verification' },
       { criterion: 'Fair Play & Screenshot Verification', marks: 'Mandatory Submission' }
-    ]
-  }
-];
-
-export const SPOT_EVENTS_DATA = [
-  {
-    id: 'spot-01',
-    eventNum: 'SPOT_01',
-    title: 'Logo Guess',
-    subtitle: 'Brand & Tech Logo Identification',
-    category: 'spot',
-    categoryLabel: 'Spot Event',
-    icon: '🎯',
-    accentColor: '#06B6D4',
-    accentGlow: 'rgba(6,182,212,0.5)',
-    desc: 'Put your visual acuity and brand awareness to the test! Identify logos, subtle variations, and tech iconography in rapid on-the-spot rounds.',
-    isSpotEvent: true,
-    registrationNotice: 'Spot Registration Only · Register directly at the Venue Desk',
-    objective: 'To test participants\' observation, brand recognition, and visual problem-solving skills through a fast-paced on-the-spot logo challenge.',
-    studentCoordinator: 'Anagha R',
-    studentCoordinatorPhone: '+91 96055 32609',
-    facultyCoordinator: 'Noel Martin',
-    date: 'September 19, 2026',
-    time: '1:45 PM – 2:20 PM',
-    registrationFee: '₹30 per participant',
-    prizePool: '₹1,000',
-    prizePoolNum: 1000,
-    duration: '35 Minutes (1:45 PM – 2:20 PM)',
-    rounds: 'Spot Elimination Challenge',
-    roundDetails: [
-      { round: 'Round 1', name: 'Rapid Logo Identification', desc: 'Identify minimalist, cropped, or obscure technology and brand logos within 15 seconds each.' },
-      { round: 'Round 2', name: 'The Silhouette & Icon Finale', desc: 'Top scorers compete head-to-head in speed buzzer rounds to claim the championship.' }
-    ],
-    participation: 'Individual',
-    maxTeams: 'Open to all registered spot participants',
-    eligibility: 'Open to all students. Valid College/School ID card is mandatory.',
-    resourcesRequired: 'Stationery/pen provided at the spot registration desk.',
-    prizes: [
-      { rank: '1st', position: '🥇 1st Prize', amount: '₹500', reward: '₹500 Cash Award + Certificate of Merit', tier: 'gold' },
-      { rank: '2nd', position: '🥈 2nd Prize', amount: '₹300', reward: '₹300 Cash Award + Certificate of Merit', tier: 'silver' },
-      { rank: '3rd', position: '🥉 3rd Prize', amount: '₹200', reward: '₹200 Cash Award + Certificate of Merit', tier: 'bronze' },
-      { rank: 'all', position: '🎖️ Participation', amount: 'Certificate', reward: 'Official Certificate of Participation', tier: 'participation' }
-    ],
-    rules: [
-      'Registration fee: ₹30 per participant (spot registration at venue desk only).',
-      'Individual on-the-spot event.',
-      'No use of smartphones, Google Lens, or internet search tools during the challenge.',
-      'Points awarded for accuracy and response speed.',
-      'The decision of the coordinators and judges will be final and binding.'
-    ],
-    judgingCriteria: [
-      { criterion: 'Accuracy of Identification', marks: '50 Points' },
-      { criterion: 'Response Velocity & Precision', marks: '50 Points' }
-    ]
-  },
-  {
-    id: 'spot-02',
-    eventNum: 'SPOT_02',
-    title: 'AI Image Generation',
-    subtitle: 'Prompt Engineering & Visual Synthesis',
-    category: 'spot',
-    categoryLabel: 'Spot Event',
-    icon: '🎨',
-    accentColor: '#F97316',
-    accentGlow: 'rgba(249,115,22,0.5)',
-    desc: 'Craft high-impact AI prompts under tight time constraints. Bring imaginative scenarios to life and showcase prompt engineering prowess.',
-    isSpotEvent: true,
-    registrationNotice: 'Spot Registration Only · Register directly at the Venue Desk',
-    objective: 'To evaluate participants\' creativity, prompt engineering skills, visual storytelling, and aesthetic sense using modern generative AI tools.',
-    studentCoordinator: 'Anagha R',
-    studentCoordinatorPhone: '+91 96055 32609',
-    facultyCoordinator: 'Noel Martin',
-    date: 'September 19, 2026',
-    time: '1:45 PM – 2:15 PM',
-    registrationFee: '₹30 per participant',
-    prizePool: '₹1,000',
-    prizePoolNum: 1000,
-    duration: '30 Minutes (1:45 PM – 2:15 PM)',
-    rounds: 'Spot Prompt Engineering Trial',
-    roundDetails: [
-      { round: 'Prompting Stage', name: 'Creative Scenario Synthesis', desc: 'Receive a surprise thematic scenario and formulate precise prompts using assigned AI image generation tools.' },
-      { round: 'Curation & Presentation', name: 'Image Curation & Briefing', desc: 'Select top 2 generated renders and explain prompt craft decisions to the judges.' }
-    ],
-    participation: 'Individual',
-    maxTeams: 'Open to all registered spot participants',
-    eligibility: 'Open to all students. Valid College/School ID card is mandatory.',
-    resourcesRequired: 'Smartphone or provided terminal with internet access for prompt generation.',
-    prizes: [
-      { rank: '1st', position: '🥇 1st Prize', amount: '₹500', reward: '₹500 Cash Award + Certificate of Merit', tier: 'gold' },
-      { rank: '2nd', position: '🥈 2nd Prize', amount: '₹300', reward: '₹300 Cash Award + Certificate of Merit', tier: 'silver' },
-      { rank: '3rd', position: '🥉 3rd Prize', amount: '₹200', reward: '₹200 Cash Award + Certificate of Merit', tier: 'bronze' },
-      { rank: 'all', position: '🎖️ Participation', amount: 'Certificate', reward: 'Official Certificate of Participation', tier: 'participation' }
-    ],
-    rules: [
-      'Registration fee: ₹30 per participant (spot registration at venue desk only).',
-      'Individual on-the-spot event.',
-      'Participants must generate images strictly based on the prompt theme given on the spot.',
-      'Use of pre-generated images or external downloaded graphics is strictly prohibited.',
-      'Prompts used must be submitted along with the generated artworks.',
-      'The decision of the coordinators and jury will be final.'
-    ],
-    judgingCriteria: [
-      { criterion: 'Creativity & Theme Interpretation', marks: '40 Marks' },
-      { criterion: 'Prompt Engineering Complexity & Skill', marks: '35 Marks' },
-      { criterion: 'Visual Aesthetics & Quality', marks: '25 Marks' }
     ]
   }
 ];
